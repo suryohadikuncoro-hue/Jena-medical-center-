@@ -13,6 +13,7 @@ import Lainnya from './pages/Lainnya'
 import Pelanggan from './pages/Pelanggan'
 import Supplier from './pages/Supplier'
 import Barang from './pages/Barang'
+import UbahSandi from './pages/UbahSandi'
 
 function NotFound() {
   return (
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/pelanggan" element={<Pelanggan />} />
         <Route path="/supplier" element={<Supplier />} />
         <Route path="/barang" element={<Barang />} />
+        <Route path="/akun" element={<UbahSandi />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
