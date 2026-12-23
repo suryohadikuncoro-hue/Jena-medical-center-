@@ -7,13 +7,16 @@ import {
   Database,
   FileText,
   Home,
+  KeyRound,
   LayoutGrid,
+  LogOut,
   Plus,
   ReceiptText,
   X,
   type LucideIcon,
 } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { getSession, signOut } from "@/lib/auth";
 
 type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean };
 
@@ -30,6 +33,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
   },
   { title: "Pembukuan", items: [{ to: "/laporan", label: "Laporan", icon: BarChart3 }] },
   { title: "Data dasar", items: [{ to: "/lainnya", label: "Master data", icon: Database }] },
+  { title: "Akun", items: [{ to: "/akun", label: "Ubah kata sandi", icon: KeyRound }] },
 ];
 
 /** Bar bawah HP hanya tiga: Dashboard, Laporan, Menu (sisanya ada di lembar Menu). */
@@ -55,8 +59,14 @@ function BrandMark() {
 export default function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const email = getSession()?.user?.email ?? "";
 
   const inTabs = TABS.some((t) => (t.end ? pathname === t.to : pathname.startsWith(t.to)));
+
+  async function handleSignOut() {
+    setMenuOpen(false);
+    await signOut();
+  }
 
   return (
     <div className="min-h-[100dvh] w-full min-w-0 max-w-full overflow-x-hidden bg-[var(--paper)] text-[var(--ink)]">
@@ -92,7 +102,17 @@ export default function AppShell() {
             </div>
           ))}
         </nav>
-        <div className="border-t border-[var(--line)] px-5 py-4 text-xs text-[#9aa5b5]">Distribusi alat kesehatan</div>
+        <div className="border-t border-[var(--line)] px-3 py-3">
+          {email && <p className="truncate px-3 pb-1 text-xs text-[var(--ink-soft)]" title={email}>{email}</p>}
+          <button
+            type="button"
+            onClick={() => void handleSignOut()}
+            className="flex min-h-[42px] w-full items-center gap-3 rounded-[11px] px-3 text-sm font-medium text-[var(--ink-soft)] transition-colors duration-150 hover:bg-[var(--paper)] hover:text-[var(--ink)]"
+          >
+            <LogOut size={18} strokeWidth={1.75} aria-hidden="true" />
+            Keluar
+          </button>
+        </div>
       </aside>
 
       {/* Header HP */}
@@ -186,6 +206,13 @@ export default function AppShell() {
               </div>
             ))}
           </nav>
+          <div className="border-t border-[var(--line)] px-4 pb-5 pt-4">
+            {email && <p className="truncate text-xs text-[var(--ink-soft)]">Masuk sebagai <span className="font-semibold text-[var(--ink)]">{email}</span></p>}
+            <button type="button" onClick={() => void handleSignOut()} className="btn btn-ghost mt-3 w-full">
+              <LogOut size={16} aria-hidden="true" />
+              Keluar
+            </button>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
