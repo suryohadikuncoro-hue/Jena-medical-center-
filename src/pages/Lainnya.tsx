@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { ChevronRight, Package, Truck, Users } from "lucide-react";
 import { PageHeader, Section } from "@/components/bits";
+import { InstallAppSection } from "@/components/PwaUi";
 
 const MENU = [
   { to: "/pelanggan", label: "Pelanggan", desc: "Kontak, termin pembayaran, alamat", icon: Users },
@@ -29,6 +30,9 @@ export default function Lainnya() {
             </Link>
           ))}
         </div>
+      </Section>
+      <Section title="Aplikasi" note="Pasang Jena Suite di perangkat agar terbuka seperti aplikasi.">
+        <InstallAppSection />
       </Section>
       <p className="px-4 py-5 text-xs leading-relaxed text-[var(--ink-soft)] md:px-8">
         Sistem mencatat pembelian dan kewajiban supplier, menghitung modal dan HPP dengan rata-rata bergerak, mencatat penjualan dan piutang, lalu membentuk jurnal dan laporan keuangan secara otomatis.

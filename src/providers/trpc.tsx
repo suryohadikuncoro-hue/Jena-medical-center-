@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { getAccessToken, refreshSession } from "@/lib/auth";
 import { queryRetryDelay, shouldRetryQuery } from "@/lib/query-retry";
+import { OfflineBanner } from "@/components/PwaUi";
 
 export const trpc = createTRPCReact<AppRouter>();
 
@@ -82,6 +83,7 @@ export function TRPCProvider({ children }: { children: ReactNode }) {
     <trpc.Provider client={trpcClient} queryClient={queryClient}>
       <QueryClientProvider client={queryClient}>
         {children}
+        <OfflineBanner />
         <ApiErrorNotice />
       </QueryClientProvider>
     </trpc.Provider>
